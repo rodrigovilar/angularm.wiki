@@ -56,11 +56,11 @@ AngularM implements Type Square pattern and exposes _EntityTypes_, _Entities_, _
 
 In order to run the simplest AngularM app, you need to do the following steps:
 
-Installing AngularM:
+**Installing AngularM:**
 
     npm install angularm --save
 
-Importing AngularM module:
+**Importing AngularM module:**
 
     import { BrowserModule } from '@angular/platform-browser';
     import { NgModule } from '@angular/core';
@@ -82,8 +82,28 @@ Importing AngularM module:
       bootstrap: [AppComponent]
     })
     export class AppModule { }
+**Listing 4: app.module.ts**
 
-Defining domain metadata:
+
+**Defining domain metadata:**
+
+    import { entityType, memoryDAO, AngularmService } from 'angularm';
+    
+    export let describeDomain = (angularm: AngularmService) => {
+      angularm.setupDomain(
+        memoryDAO(entityType('student', 'students', { id: 'code' } )
+            .pt('code', 'number')
+            .pt('name', 'string')),
+        memoryDAO(entityType('client', 'clients', { id: 'id' } )
+            .pt('id', 'number')
+            .pt('name', 'string'))
+        );
+    };
+**Listing 5: entities.ts"
+
+**Defining a generic Template:**
+
+**Combining metadata and templates:**
 
     import { Component } from '@angular/core';
     
@@ -106,18 +126,6 @@ Defining domain metadata:
     }
 
 
-    import { entityType, memoryDAO, AngularmService } from 'angularm';
-    
-    export let describeDomain = (angularm: AngularmService) => {
-      angularm.setupDomain(
-        memoryDAO(entityType('student', 'students', { id: 'code' } )
-            .pt('code', 'number')
-            .pt('name', 'string')),
-        memoryDAO(entityType('client', 'clients', { id: 'id' } )
-            .pt('id', 'number')
-            .pt('name', 'string'))
-        );
-    };
 
 Relation among TS classes.
 
