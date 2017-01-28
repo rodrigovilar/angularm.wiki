@@ -83,8 +83,41 @@ Importing AngularM module:
     })
     export class AppModule { }
 
+Defining domain metadata:
+
+    import { Component } from '@angular/core';
+    
+    import { AngularmService } from 'angularm';
+    
+    import { describeDomain } from './entities';
+    
+    @Component({
+      selector: 'app-root',
+      templateUrl: './app.component.html',
+      styleUrls: ['./app.component.css']
+    })
+    export class AppComponent {
+    
+      constructor(
+        private angularm: AngularmService
+      ) {
+        describeDomain(this.angularm);
+      }
+    }
 
 
+    import { entityType, memoryDAO, AngularmService } from 'angularm';
+    
+    export let describeDomain = (angularm: AngularmService) => {
+      angularm.setupDomain(
+        memoryDAO(entityType('student', 'students', { id: 'code' } )
+            .pt('code', 'number')
+            .pt('name', 'string')),
+        memoryDAO(entityType('client', 'clients', { id: 'id' } )
+            .pt('id', 'number')
+            .pt('name', 'string'))
+        );
+    };
 
 Relation among TS classes.
 
