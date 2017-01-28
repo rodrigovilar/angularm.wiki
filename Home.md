@@ -99,9 +99,11 @@ In order to run the simplest AngularM app, you need to do the following steps:
             .pt('name', 'string'))
         );
     };
-**Listing 5: entities.ts"
+**Listing 5: entities.ts**
 
 **Defining a generic Template:**
+    <p *ngFor="let entityType of entityTypes">{{entityType.singular}}</p>
+**Listing 6: app.component.html**
 
 **Combining metadata and templates:**
 
@@ -116,7 +118,7 @@ In order to run the simplest AngularM app, you need to do the following steps:
       templateUrl: './app.component.html',
       styleUrls: ['./app.component.css']
     })
-    export class AppComponent {
+    export class AppComponent extends EntityTypesComponent {
     
       constructor(
         private angularm: AngularmService
@@ -124,6 +126,7 @@ In order to run the simplest AngularM app, you need to do the following steps:
         describeDomain(this.angularm);
       }
     }
+**Listing 7: app.component.ts**
 
 
 
