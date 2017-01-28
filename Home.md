@@ -1,0 +1,64 @@
+AngularM empowers Angular 2 components with objects and directives based on domain model elements, such as, _entities_, _properties_, _relationships_ and _enumerations_. This way, Angular 2 components become generic and highly reusable, reducing effort to develop web front-end.
+
+For instance, ordinary Angular 2 templates define concrete elements for every domain entity, such as the following table header: 
+
+    <h1>Students:</h1>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Address</th>
+      </tr>
+    </table>
+**Listing 1: Example of concrete Angular 2 template for a table header**
+
+In spite of being a very simple artifact, the element structure pattern of **Listing 1** must be repeated for every domain entity that needs a table header.
+
+In other hand, Angular M implements the [Adaptive Object Model (AOM) architectural style](http://link.springer.com/chapter/10.1007/978-0-387-35607-5_1), in order to decouple GUI from domain. Therefore, programmers can define generic and reusable elements, such as:
+
+    <h1>{{entityType.plural}}</h1>
+    <table>
+      <tr>
+        <th *ngFor="let propertyType of entityType.propertyTypes">{{propertyType.name}}</th>
+      </tr>
+    <table>
+**Listing 2: Example of generic Angular M template for table headers**
+
+The generic template accesses an `entityType` object which represents the metadata an domain entity. In this case, it writes the entity plural name between h1 tags (`<h1>{{entityType.plural}}</h1>`). This template also iterates over the entity properties (`*ngFor="let propertyType of entityType.propertyTypes"`) and writes property names between th tags `<th ... >{{propertyType.name}}</th>`.
+
+To produce the HTML of **Listing 1**, the generic template can be combined with the following entity:
+
+    entityType('Student', 'Students', { id: 'name' })
+      .propertyType('name', 'string')
+      .propertyType('age', 'number')
+      .propertyType('address', 'string')
+**Listing 3: Entity metadata that produces code of Listing 1**
+
+The main advantage of **Listing 2** template is its reusability for any domain entity, because it can be combine with any other domain entity in order to produce table headers.
+
+# Hello world example
+
+TO DO
+
+
+# Metadata concepts
+
+AOM architectural style relies on Type Square pattern which names metadata elements as below:
+- Object classes, e.g. `Student`, as _EntityTypes_;
+- Object instances, e.g. `John` and `Mary`, as _Entities_;
+- Object attributes, e.g. `Name` and `Age`, as _PropertyTypes_;
+- Object attribute values, e.g. `'John'` and `15 years`, as _Properties_;
+
+These four Type Square classes collaborate as **Figure 1** diagram shows.
+
+![AOM Type Square pattern](http://esfinge.sourceforge.net/images/esfingeaom4.png)
+
+**Figure 1: Type square classes**
+
+Angular M implements Type Square pattern and exposes _EntityTypes_, _Entities_, _PropertyTypes_ and _Properties_ in its API. For this reason, programmers can setup metadata structure on application bootstrap and can use metadata elements to develop component templates.
+
+Relation among TS classes.
+
+
+
+To access metadata, Angular 2 components should extends Angular M classes, such as, EntityTypeComponent with provides an entityType object.
