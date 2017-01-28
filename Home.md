@@ -36,11 +36,6 @@ To produce the HTML of **Listing 1**, the generic template can be combined with 
 
 The main advantage of **Listing 2** template is its reusability for any domain entity, because it can be combine with any other domain entity in order to produce table headers.
 
-# Hello world example
-
-TO DO
-
-
 # Metadata concepts
 
 AOM architectural style relies on Type Square pattern which names metadata elements as below:
@@ -55,7 +50,41 @@ These four Type Square classes collaborate as **Figure 1** diagram shows.
 
 **Figure 1: Type square classes**
 
-Angular M implements Type Square pattern and exposes _EntityTypes_, _Entities_, _PropertyTypes_ and _Properties_ in its API. For this reason, programmers can setup metadata structure on application bootstrap and can use metadata elements to develop component templates.
+AngularM implements Type Square pattern and exposes _EntityTypes_, _Entities_, _PropertyTypes_ and _Properties_ in its API. For this reason, programmers can setup metadata structure on application bootstrap and can use metadata elements to develop component templates.
+
+# Hello world example
+
+In order to run the simplest AngularM app, you need to do the following steps:
+
+Installing AngularM:
+
+    npm install angularm --save
+
+Importing AngularM module:
+
+    import { BrowserModule } from '@angular/platform-browser';
+    import { NgModule } from '@angular/core';
+    
+    // Import AngularM module
+    import { AngularmModule } from 'angularm';
+    
+    import { AppComponent } from './app.component';
+    
+    @NgModule({
+      declarations: [
+        AppComponent
+      ],
+      imports: [
+        BrowserModule,
+        AngularmModule
+      ],
+      providers: [],
+      bootstrap: [AppComponent]
+    })
+    export class AppModule { }
+
+
+
 
 Relation among TS classes.
 
