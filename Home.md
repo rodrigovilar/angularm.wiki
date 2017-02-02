@@ -24,9 +24,9 @@ In other hand, Angular M implements the [Adaptive Object Model (AOM) architectur
     <table>
 **Listing 2: Example of generic Angular M template for table headers**
 
-The generic template accesses an `entityType` object which represents the metadata an domain entity. In this case, it writes the entity plural name between h1 tags (`<h1>{{entityType.plural}}</h1>`). This template also iterates over the entity properties (`*ngFor="let propertyType of entityType.propertyTypes"`) and writes property names between th tags `<th ... >{{propertyType.name}}</th>`.
+The generic template accesses an `entityType` object which represents the metadata of a domain entity. In this case, it writes the entity plural name between h1 tags (`<h1>{{entityType.plural}}</h1>`). This template also iterates over the entity properties (`*ngFor="let propertyType of entityType.propertyTypes"`) and writes property names between th tags `<th ... >{{propertyType.name}}</th>`.
 
-To produce the HTML of **Listing 1**, the generic template can be combined with the following entity:
+To produce the HTML of **Listing 1**, the generic template can be combined with the following entity metadata:
 
     entityType('Student', 'Students', { id: 'name' })
       .propertyType('name', 'string')
@@ -35,22 +35,6 @@ To produce the HTML of **Listing 1**, the generic template can be combined with 
 **Listing 3: Entity metadata that produces code of Listing 1**
 
 The main advantage of **Listing 2** template is its reusability for any domain entity, because it can be combine with any other domain entity in order to produce table headers.
-
-# Metadata concepts
-
-AOM architectural style relies on Type Square pattern which names metadata elements as below:
-- Object classes, e.g. `Student`, as _EntityTypes_;
-- Object instances, e.g. `John` and `Mary`, as _Entities_;
-- Object attributes, e.g. `Name` and `Age`, as _PropertyTypes_;
-- Object attribute values, e.g. `'John'` and `15 years`, as _Properties_;
-
-These four Type Square classes collaborate as **Figure 1** diagram shows.
-
-![AOM Type Square pattern](http://esfinge.sourceforge.net/images/esfingeaom4.png)
-
-**Figure 1: Type square classes**
-
-AngularM implements Type Square pattern and exposes _EntityTypes_, _Entities_, _PropertyTypes_ and _Properties_ in its API. For this reason, programmers can setup metadata structure on application bootstrap and can use metadata elements to develop component templates.
 
 # Hello world example
 
@@ -127,6 +111,23 @@ In order to run the simplest AngularM app, you need to do the following steps:
       }
     }
 **Listing 7: app.component.ts**
+
+# Metadata concepts
+
+AOM architectural style relies on Type Square pattern which names metadata elements as below:
+- Object classes, e.g. `Student`, as _EntityTypes_;
+- Object instances, e.g. `John` and `Mary`, as _Entities_;
+- Object attributes, e.g. `Name` and `Age`, as _PropertyTypes_;
+- Object attribute values, e.g. `'John'` and `15 years`, as _Properties_;
+
+These four Type Square classes collaborate as **Figure 1** diagram shows.
+
+![AOM Type Square pattern](http://esfinge.sourceforge.net/images/esfingeaom4.png)
+
+**Figure 1: Type square classes**
+
+AngularM implements Type Square pattern and exposes _EntityTypes_, _Entities_, _PropertyTypes_ and _Properties_ in its API. For this reason, programmers can setup metadata structure on application bootstrap and can use metadata elements to develop component templates.
+
 
 
 
