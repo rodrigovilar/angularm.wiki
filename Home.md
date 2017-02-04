@@ -50,7 +50,7 @@ In order to run the simplest AngularM app, you need to:
 
     npm install angularm --save
 
-**Importing AngularM module:**
+**Importing `AngularmModule` into your `AppModule`:**
 
     import { BrowserModule } from '@angular/platform-browser';
     import { NgModule } from '@angular/core';
@@ -91,11 +91,11 @@ In order to run the simplest AngularM app, you need to:
     };
 **Listing 5: entities.ts**
 
-**Defining a generic Template:**
+**Defining a generic template on a Angular 2 template:**
     <p *ngFor="let entityType of entityTypes">{{entityType.singular}}</p>
 **Listing 6: app.component.html**
 
-**Combining metadata and templates:**
+**Combining domain metadata with a generic template in order to produce concrete HTML elements:**
 
     import { Component } from '@angular/core';
     
