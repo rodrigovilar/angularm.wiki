@@ -24,11 +24,11 @@ In other hand, Angular M implements the [Adaptive Object Model (AOM) architectur
     <table>
 **Listing 2: Example of generic Angular M template for table headers**
 
-The generic template accesses an `entityType` object which represents the metadata of a domain entity. In this case, it writes the entity plural name between h1 tags `<h1>{{entityType.plural}}</h1>`. This template also iterates over the entity properties `*ngFor="let propertyType of entityType.propertyTypes"` and writes property names between th tags `<th ... >{{propertyType.name}}</th>`.
+The generic template accesses an `entityType` object which represents the metadata of a domain entity. In this case, it writes the entity plural name on a heading `<h1>{{entityType.plural}}</h1>`. This template also iterates over the entity properties `*ngFor="let propertyType of entityType.propertyTypes"` and writes property names on table headers `<th ... >{{propertyType.name}}</th>`.
 
-To produce the HTML of **Listing 1**, the generic template can be combined with the following entity metadata:
+To produce the HTML elements of **Listing 1**, the generic template of **Listing 2** can be combined with following entity metadata:
 
-    entityType('Student', 'Students', { id: 'name' })
+    entityType('Student', 'Students').tags({id:'name'})
       .propertyType('name', 'string')
       .propertyType('age', 'number')
       .propertyType('address', 'string')
