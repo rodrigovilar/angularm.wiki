@@ -92,31 +92,35 @@ In order to run the simplest AngularM app, you need to:
 **Listing 5: entities.ts**
 
 **Defining a generic template on a Angular 2 template:**
-    <p *ngFor="let entityType of entityTypes">{{entityType.singular}}</p>
+
+    <ul>
+      <li *ngFor="let entityType of entityTypes">{{entityType.singular}}</li>
+    </ul>
 **Listing 6: app.component.html**
 
 **Combining domain metadata with a generic template in order to produce concrete HTML elements:**
 
     import { Component } from '@angular/core';
-    
-    import { AngularmService } from 'angularm';
-    
+    import { AngularmService, EntityTypesComponent } from 'angularm';
     import { describeDomain } from './entities';
-    
+
     @Component({
       selector: 'app-root',
       templateUrl: './app.component.html',
       styleUrls: ['./app.component.css']
     })
     export class AppComponent extends EntityTypesComponent {
-    
-      constructor(
-        private angularm: AngularmService
-      ) {
-        describeDomain(this.angularm);
+      constructor(angularm: AngularmService) {
+        super();
+        describeDomain(angularm);
+        this.entityTypes = angularm.listEntityTypes();
       }
     }
 **Listing 7: app.component.ts**
+
+To combine metadata and generic templates, in this Hello world example, `AppComponent` uses the AngularM facade `AngularmService` to load domain metadata and sets the `this.entityTypes` field that will be consumed by template (**Listing 6**).
+
+
 
 # Metadata concepts
 
