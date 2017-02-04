@@ -38,7 +38,13 @@ The main advantage of **Listing 2** template is its reusability for any domain e
 
 # Hello world example
 
-In order to run the simplest AngularM app, you need to do the following steps:
+In order to run the simplest AngularM app, you need to:
+
+* Install AngularM library
+* Import `AngularmModule` into your `AppModule`
+* Define domain metadata
+* Define a generic template on a Angular 2 template
+* Combine domain metadata with a generic template in order to produce concrete HTML elements
 
 **Installing AngularM:**
 
