@@ -16,7 +16,7 @@ In spite of being a very simple artifact, the element structure pattern of **Lis
 
 In other hand, Angular M implements the [Adaptive Object Model (AOM) architectural style](http://link.springer.com/chapter/10.1007/978-0-387-35607-5_1), in order to decouple GUI from domain. Therefore, programmers can define generic and reusable elements, such as:
 
-    <h1>{{entityType.plural}}</h1>
+    <h1>{{entityType.plural}}:</h1>
     <table>
       <tr>
         <th *ngFor="let propertyType of entityType.propertyTypes">{{propertyType.name}}</th>
@@ -24,7 +24,7 @@ In other hand, Angular M implements the [Adaptive Object Model (AOM) architectur
     <table>
 **Listing 2: Example of generic Angular M template for table headers**
 
-The generic template accesses an `entityType` object which represents the metadata of a domain entity. In this case, it writes the entity plural name between h1 tags (`<h1>{{entityType.plural}}</h1>`). This template also iterates over the entity properties (`*ngFor="let propertyType of entityType.propertyTypes"`) and writes property names between th tags `<th ... >{{propertyType.name}}</th>`.
+The generic template accesses an `entityType` object which represents the metadata of a domain entity. In this case, it writes the entity plural name between h1 tags `<h1>{{entityType.plural}}</h1>`. This template also iterates over the entity properties `*ngFor="let propertyType of entityType.propertyTypes"` and writes property names between th tags `<th ... >{{propertyType.name}}</th>`.
 
 To produce the HTML of **Listing 1**, the generic template can be combined with the following entity metadata:
 
