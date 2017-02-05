@@ -120,6 +120,12 @@ In order to run the simplest AngularM app, you need to:
 
 To combine metadata and generic templates, in this Hello world example, `AppComponent` injects the AngularM facade object `AngularmService` to load domain metadata `describeDomain(angularm);`. This component also sets the `this.entityTypes` field that will be consumed by its template (**Listing 6**).
 
+To run this example, clone [AngularM-examples repository](https://github.com/rodrigovilar/angularm-examples), enter hello-world directory and execute `npm install` and `ng serve` commands.
+
+# Listing table example
+
+Another interesting example on [AngularM-examples repository](https://github.com/rodrigovilar/angularm-examples) is simple_table, that uses other types of metadata to implement a generic listing table.
+
 
 # Metadata concepts
 
