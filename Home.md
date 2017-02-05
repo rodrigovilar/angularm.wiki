@@ -126,6 +126,21 @@ To run this example, clone [AngularM-examples repository](https://github.com/rod
 
 Another interesting example on [AngularM-examples repository](https://github.com/rodrigovilar/angularm-examples) is simple_table, that uses other types of metadata to implement a generic listing table.
 
+    this.angularm.listAll(this.entityType.singular).then( entities => {
+      this.entities = entities;
+    });
+
+
+
+    <table>
+      <tr>
+        <th *ngFor="let propertyType of entityType.propertyTypes">{{propertyType.name}}</th>
+      </tr>
+      <tr *ngFor="let entity of entities">
+        <td *ngFor="let property of entity.mountProperties()">{{property.value}}</td>
+      </tr>
+    </table>
+
 
 # Metadata concepts
 
