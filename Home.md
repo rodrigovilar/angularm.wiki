@@ -28,7 +28,7 @@ The generic template accesses an `entityType` object which represents the metada
 
 To produce the HTML elements of **Listing 1**, the generic template of **Listing 2** can be combined with following entity metadata:
 
-    entityType('Student', 'Students').tags({id:'name'})
+    entityType('Student', 'Students', {id:'name'})
       .propertyType('name', 'string')
       .propertyType('age', 'number')
       .propertyType('address', 'string')
@@ -91,7 +91,7 @@ In order to run the simplest AngularM app, you need to:
     };
 **Listing 5: entities.ts**
 
-**Defining a generic template on a Angular 2 template:**
+**Defining a generic template on a Angular 2 component:**
 
     <ul>
       <li *ngFor="let entityType of entityTypes">{{entityType.singular}}</li>
@@ -118,8 +118,7 @@ In order to run the simplest AngularM app, you need to:
     }
 **Listing 7: app.component.ts**
 
-To combine metadata and generic templates, in this Hello world example, `AppComponent` uses the AngularM facade `AngularmService` to load domain metadata and sets the `this.entityTypes` field that will be consumed by template (**Listing 6**).
-
+To combine metadata and generic templates, in this Hello world example, `AppComponent` injects the AngularM facade object `AngularmService` to load domain metadata `describeDomain(angularm);`. This component also sets the `this.entityTypes` field that will be consumed by its template (**Listing 6**).
 
 
 # Metadata concepts
