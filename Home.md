@@ -43,7 +43,7 @@ In order to run the simplest AngularM app, you need to:
 * Install AngularM library
 * Import `AngularmModule` into your `AppModule`
 * Define domain metadata
-* Define a generic template on a Angular 2 template
+* Define a generic template on a Angular 2 component
 * Combine domain metadata with a generic template in order to produce concrete HTML elements
 
 **Installing AngularM:**
@@ -82,11 +82,11 @@ In order to run the simplest AngularM app, you need to:
     export let describeDomain = (angularm: AngularmService) => {
       angularm.setupDomain(
         memoryDAO(entityType('student', 'students', { id: 'code' } )
-            .pt('code', 'number')
-            .pt('name', 'string')),
+            .propertyType('code', 'number')
+            .propertyType('name', 'string')),
         memoryDAO(entityType('client', 'clients', { id: 'id' } )
-            .pt('id', 'number')
-            .pt('name', 'string'))
+            .propertyType('id', 'number')
+            .propertyType('name', 'string'))
         );
     };
 **Listing 5: entities.ts**
@@ -118,7 +118,7 @@ In order to run the simplest AngularM app, you need to:
     }
 **Listing 7: app.component.ts**
 
-To combine metadata and generic templates, in this Hello world example, `AppComponent` injects the AngularM facade object `AngularmService` to load domain metadata `describeDomain(angularm);`. This component also sets the `this.entityTypes` field that will be consumed by its template (**Listing 6**).
+To combine metadata and generic templates, in this Hello world example, `AppComponent` injects the AngularM facade object `AngularmService` to load domain metadata `describeDomain(angularm)`. This component also sets the `this.entityTypes` field that will be consumed by its template (**Listing 6**).
 
 To run this example, clone [AngularM-examples repository](https://github.com/rodrigovilar/angularm-examples), enter hello-world directory and execute `npm install` and `ng serve` commands.
 
