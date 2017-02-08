@@ -72,7 +72,7 @@ In order to run the simplest AngularM app, you need to:
       bootstrap: [AppComponent]
     })
     export class AppModule { }
-**Listing 4: app.module.ts**
+**Listing 4: hello-world - app.module.ts**
 
 
 **Defining domain metadata:**
@@ -89,14 +89,14 @@ In order to run the simplest AngularM app, you need to:
             .propertyType('name', 'string'))
         );
     };
-**Listing 5: entities.ts**
+**Listing 5: hello-world - entities.ts**
 
 **Defining a generic template on a Angular 2 component:**
 
     <ul>
       <li *ngFor="let entityType of entityTypes">{{entityType.singular}}</li>
     </ul>
-**Listing 6: app.component.html**
+**Listing 6: hello-world - app.component.html**
 
 **Combining domain metadata with a generic template in order to produce concrete HTML elements:**
 
@@ -116,7 +116,7 @@ In order to run the simplest AngularM app, you need to:
         this.entityTypes = angularm.listEntityTypes();
       }
     }
-**Listing 7: app.component.ts**
+**Listing 7: hello-world - app.component.ts**
 
 To combine metadata and generic templates, in this Hello world example, `AppComponent` injects the AngularM facade object `AngularmService` to load domain metadata `describeDomain(angularm)`. This component also sets the `this.entityTypes` field that will be consumed by its template (**Listing 6**).
 
@@ -126,11 +126,14 @@ To run this example, clone [AngularM-examples repository](https://github.com/rod
 
 Another interesting example on [AngularM-examples repository](https://github.com/rodrigovilar/angularm-examples) is simple_table, that uses other types of metadata to implement a generic listing table.
 
+This example contains an app-listing-table Component, which loads all instances of an entityType and stores them into a entities field:
+
     this.angularm.listAll(this.entityType.singular).then( entities => {
       this.entities = entities;
     });
+**Listing 8: simple_table - app-listing-table.component.ts**
 
-
+In app-listing-table template, there a two loops. The first one creates table headers, iterating on propertyTypes of a entityType. The second loop is double, because it iterates on every entity (instance) of entities field and, for each entity, iterates on its respective property (values). 
 
     <table>
       <tr>
@@ -140,7 +143,9 @@ Another interesting example on [AngularM-examples repository](https://github.com
         <td *ngFor="let property of entity.mountProperties()">{{property.value}}</td>
       </tr>
     </table>
+**Listing 9: simple_table - app-listing-table.component.html**
 
+To understand metadata concepts, such as entities, properties and types, please read section **Metadata concepts**.
 
 # Metadata concepts
 
