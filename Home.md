@@ -163,11 +163,25 @@ These four Type Square classes collaborate as **Figure 1** diagram shows.
 
 AngularM implements Type Square pattern and exposes _EntityTypes_, _Entities_, _PropertyTypes_ and _Properties_ in its API. For this reason, programmers can setup metadata structure on application bootstrap and can use metadata elements to develop component templates.
 
+    class EntityType {
+      propertyTypes: PropertyType[] = [];
+      constructor(public singular: string, public plural: string, public tags: any) {...}
+      pt(name: string, type: string, tags?: any): EntityType {...}
+      propertyType(name: string, type: string, tags?: any): EntityType {...}
+    }
 
+    class PropertyType {
+      constructor(public entityType: EntityType, public name: string, public type: string, public tags?: any) {}
+    }
 
+    class Entity {
+      constructor(public entityType: EntityType, public properties: any) {}
+      get key(): any {...}
+      mountProperties(): Property[] {...}
+    }
 
-Relation among TS classes.
+    class Property {
+      constructor(public entity: Entity, public propertyType: PropertyType, public value: any) {}
+    }
+**Listing 10: AngularM Type Square API**
 
-
-
-To access metadata, Angular 2 components should extends Angular M classes, such as, EntityTypeComponent with provides an entityType object.
